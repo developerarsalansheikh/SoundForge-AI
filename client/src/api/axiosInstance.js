@@ -3,7 +3,7 @@ import axios from "axios"
 const apiBaseUrl = (
   import.meta.env.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_URL ||
-  ""
+    (import.meta.env.PROD ? "https://soundforge-ai.onrender.com" : "")
 ).trim()
 
 const axiosInstance = axios.create({
