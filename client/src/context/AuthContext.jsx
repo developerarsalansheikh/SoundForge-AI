@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react"
-import axios from "axios"
+import axiosInstance from "../api/axiosInstance"
 
 const AuthContext = createContext(null)
 
@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
 
       // Verify token is still valid with the backend
       try {
-        await axios.post(
+        await axiosInstance.post(
           "/api/auth/private",
           {},
           { headers: { Authorization: `Bearer ${parsed.token}` } }

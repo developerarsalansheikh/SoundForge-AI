@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Disc, Eye, EyeOff, Loader2 } from "lucide-react"
-import axios from "axios"
+import axiosInstance from "../api/axiosInstance"
 import { useAuth } from "../context/AuthContext"
 
 export default function LoginPage() {
@@ -20,7 +20,7 @@ export default function LoginPage() {
     if (!email || !password) { setError("Please fill in all fields."); return }
     setLoading(true)
     try {
-      const res = await axios.post("/api/auth/login", { email, password })
+      const res = await axiosInstance.post("/api/auth/login", { email, password })
       login(res.data)
       navigate("/")
     } catch (err) {
