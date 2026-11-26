@@ -154,7 +154,7 @@ export function PlayerProvider({ children }) {
         })
       }
     } else {
-      audioRef.current.src = ""
+      audioRef.current.removeAttribute("src")
       setIsLoading(false)
       setIsBuffering(false)
     }
@@ -206,7 +206,8 @@ export function PlayerProvider({ children }) {
 
   const clearSong = () => {
     audioRef.current.pause()
-    audioRef.current.src = ""
+    audioRef.current.removeAttribute("src")
+    audioRef.current.load()
     setCurrentSong(null)
     setIsPlaying(false)
     setCurrentTime(0)

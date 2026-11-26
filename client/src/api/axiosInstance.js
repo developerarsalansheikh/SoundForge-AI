@@ -1,9 +1,15 @@
 import axios from "axios"
 
+const apiBaseUrl = (
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_API_URL ||
+  ""
+).trim()
+
 const axiosInstance = axios.create({
   // In dev: Vite proxy forwards /api → localhost:8080
   // In production: VITE_API_BASE_URL points to Render backend URL
-  baseURL: import.meta.env.VITE_API_BASE_URL || "/",
+  baseURL: apiBaseUrl || "/",
 })
 
 // ─── Request Interceptor — attach Bearer token to OUR backend calls only ─────
